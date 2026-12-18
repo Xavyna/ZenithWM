@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Draw the wallpaper, then start the window manager.
+
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+REPO_DIR=$(dirname "$SCRIPT_DIR")
+
+WALLPAPER_FILE="$REPO_DIR/assets/wallpaper.jpg"
+
+# A wallpaper is nice to have, not essential. Warn instead of stopping.
+if command -v xwallpaper >/dev/null 2>&1; then
+    if [ -f "$WALLPAPER_FILE" ]; then
+        xwallpaper --zoom "$WALLPAPER_FILE" || echo "xinitrc: could not set the wallpaper" >&2
+    else
+        echo "xinitrc: wallpaper not found at $WALLPAPER_FILE" >&2
+    fi
+else
+    echo "xinitrc: xwallpaper is not installed, skipping the wallpaper" >&2
+fi
+
+# Try to set the screen size to 1366x768, if xrandr is available.
+if command -v xrandr >/dev/null 2>&1; then
+    XOUT="$(xrandr | awk '/ connected/{print $1; exit}')"
+    if [ -n "$XOUT" ]; then
+        xrandr --output "$XOUT" --mode 1366x768 2>/dev/null || echo "xinitrc: could not set 1366x768 (mode may not exist)" >&2
+    fi
+fi
+
+exec "$SCRIPT_DIR/run_zenithwm"

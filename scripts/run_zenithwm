@@ -1,0 +1,23 @@
+#!/bin/sh
+
+set -e
+
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+REPO_DIR=$(dirname "$SCRIPT_DIR")
+
+if [ ! -f "$REPO_DIR/zenithwm/main.py" ]; then
+	echo "run_zenithwm: cannot find zenithwm/main.py under $REPO_DIR" >&2
+	exit 1
+fi
+
+if [ -x "$REPO_DIR/.venv/bin/python" ]; then
+	PYTHON="$REPO_DIR/.venv/bin/python"
+else
+	PYTHON=python3
+fi
+
+PYTHONPATH="$REPO_DIR${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+exec "$PYTHON" -m zenithwm.main
