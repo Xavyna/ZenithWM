@@ -1,8 +1,6 @@
-This window manager is not a daily-driver intended for personal use like Hyprland, dwm, MangoWM, or KDE Plasma. Instead, it is a free and open-source (FOSS) hobby project written entirely in Python (`v1.0`) and released into the public domain under the CC0 1.0 Universal license. Even though this is a prototype, I do expect to make it daily-drivable as soon as I can.
+This window manager is not a daily-drivable window manager intended for personal use like Hyprland, dwm, MangoWM, or KDE Plasma, but rather a completely free and open-source(FOSS) hobby project written entirely in Python (`v1.0`). Even though this is a prototype, I do expect to make it daily-drivable as soon as I can.
 
-In the meantime, as I continue working on it, I will need ongoing help from experts and fellow hobbyists. That is the main reason this project is on GitHub, aside from keeping a backup.
-
-Under CC0 1.0 Universal, you can copy, modify, distribute, and use the code, even for commercial projects, without asking permission or giving credit (though credit is much appreciated). What it does not give you is a warranty or guarantee that it works, liability protection if something breaks, or patent or trademark rights that the author does not own.
+In the meantime, as I continue working on this window manager, I will need ongoing help from experts and fellow hobbyists. That is the main reason this window manager is uploaded to GitHub, aside from keeping a backup.
 
 # Screenshots
 ## Division Management Mode
